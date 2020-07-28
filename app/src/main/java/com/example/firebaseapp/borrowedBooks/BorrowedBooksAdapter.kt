@@ -27,20 +27,19 @@ class BorrowedBooksAdapter : RecyclerView.Adapter<BorrowedBooksViewHolder>() {
         val text = "${books[position].title} by ${books[position].author}"
         holder.bookInfoTextView.text = text
         holder.returnBookBtn.setOnClickListener {
-            books[position].borrowed = false
             val firestore = FirebaseFirestore.getInstance()
             firestore.collection("books").document(books[position].title!!).update("borrowed", false)
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
                         firestore.collection("users").whereEqualTo("username", studentUsername)
                             .get().addOnSuccessListener { documents ->
-                                for (document in documents) {
-                                    val user = document.toObject(User::class.java)
-                                    user.books?.remove(books[position])
-                                    firestore.collection("users").document(document.id).update("books", user.books!!).addOnCompleteListener { updateTask ->
+                                for (doc in documents) {
+                                    val user = doc.toObject(User::class.java)
+                                    user.books?.removeAt(position)
+                                    firestore.collection("users").document(doc.id).update("books", user.books!!).addOnCompleteListener { updateTask ->
                                         if (updateTask.isSuccessful) {
-                                            removeItem(holder.adapterPosition)
-                                            Toast.makeText(it.context.applicationContext, "You have returned $text!", Toast.LENGTH_SHORT).show()
+                                            removeItem(position)
+                                            Toast.makeText(it.context.applicationContext, "You have returned ${text}!", Toast.LENGTH_SHORT).show()
                                             if (books.isEmpty()) {
                                                 noBorrowedBooksTextView.visibility = View.VISIBLE
                                             }
@@ -56,6 +55,7 @@ class BorrowedBooksAdapter : RecyclerView.Adapter<BorrowedBooksViewHolder>() {
     private fun removeItem(position: Int) {
         books.removeAt(position)
         notifyItemRemoved(position)
+        notifyItemRangeChanged(position, books.size)
     }
 
     fun setData(bookList: ArrayList<Book>) {

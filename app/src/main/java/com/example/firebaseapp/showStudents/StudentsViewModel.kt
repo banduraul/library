@@ -9,7 +9,7 @@ class StudentsViewModel: ViewModel() {
     private lateinit var firestore: FirebaseFirestore
     val studentListLiveData = MutableLiveData<ArrayList<User>>()
 
-    fun getStudents() {
+    private fun getStudents() {
         firestore = FirebaseFirestore.getInstance()
         val studentList: ArrayList<User> = ArrayList()
 

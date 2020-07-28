@@ -9,7 +9,7 @@ class BorrowBookViewModel: ViewModel() {
     private lateinit var firestore: FirebaseFirestore
     val bookListLiveData = MutableLiveData<ArrayList<Book>>()
 
-    fun getBooks() {
+    private fun getBooks() {
         firestore = FirebaseFirestore.getInstance()
         val bookList: ArrayList<Book> = ArrayList()
 
