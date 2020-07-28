@@ -14,7 +14,7 @@
         <activity android:name=".borrowBook.BorrowBookActivity" />
         <activity android:name=".borrowedBooks.ShowBorrowedBooksActivity" />
         <activity android:name=".showStudents.ShowStudentsActivity" />
-        <activity android:name=".StudentActivity" />
+        <activity android:name=".student.StudentActivity" />
         <activity android:name=".newAccount.NewAccountActivity" />
         <activity android:name=".logIn.MainActivity">
             <intent-filter>

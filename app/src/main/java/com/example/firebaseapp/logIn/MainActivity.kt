@@ -9,7 +9,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.*
 import com.example.firebaseapp.LibrarianActivity
 import com.example.firebaseapp.R
-import com.example.firebaseapp.StudentActivity
+import com.example.firebaseapp.student.StudentActivity
 import com.example.firebaseapp.databinding.ActivityMainBinding
 import com.example.firebaseapp.newAccount.NewAccountActivity
 
