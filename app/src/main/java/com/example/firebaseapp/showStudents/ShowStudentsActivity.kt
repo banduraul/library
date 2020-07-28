@@ -5,50 +5,57 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
+import androidx.lifecycle.*
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.User
-import com.example.firebaseapp.borrowedBooks.ShowBorrowedBooks
-import com.google.firebase.firestore.FirebaseFirestore
+import com.example.firebaseapp.borrowedBooks.ShowBorrowedBooksActivity
 
-class ShowStudentsActivity : AppCompatActivity(), StudentsAdapter.StudentsListClickListener {
-    private lateinit var firestore: FirebaseFirestore
+class ShowStudentsActivity : AppCompatActivity(), StudentsAdapter.StudentsListClickListener, LifecycleObserver {
     private lateinit var studentsRecyclerView: RecyclerView
     private lateinit var noStudentsTextView: TextView
+    private lateinit var viewModel: StudentsViewModel
+    private lateinit var studentListObserver: Observer<ArrayList<User>>
+    private lateinit var adapter: StudentsAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         setTitle(R.string.students)
-
         setContentView(R.layout.activity_show_students)
+
+        lifecycle.addObserver(this)
+
+        viewModel = ViewModelProvider(this).get(StudentsViewModel::class.java)
 
         studentsRecyclerView = findViewById(R.id.students_recyclerview)
         studentsRecyclerView.layoutManager = LinearLayoutManager(this)
+        adapter = StudentsAdapter(this)
+        studentsRecyclerView.adapter = adapter
 
         noStudentsTextView = findViewById(R.id.noStudentsTextView)
+    }
 
-        firestore = FirebaseFirestore.getInstance()
-        val studentList: ArrayList<User> = ArrayList()
+    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+    fun removeObservers() {
+        viewModel.studentListLiveData.removeObserver(studentListObserver)
+    }
 
-        firestore.collection("users").whereEqualTo("student", true)
-            .get().addOnSuccessListener { documents ->
-                for (document in documents) {
-                    val user = document.toObject(User::class.java)
-                    studentList.add(user)
-                }
-
-                if (studentList.isEmpty()) {
-                    noStudentsTextView.visibility = View.VISIBLE
-                } else {
-                    studentsRecyclerView.adapter = StudentsAdapter(studentList, this)
-                }
+    @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    fun initObservers() {
+        studentListObserver = Observer {
+            if (it.isEmpty()) {
+                noStudentsTextView.visibility = View.VISIBLE
+            } else {
+                adapter.setData(it)
             }
+        }
+
+        viewModel.studentListLiveData.observe(this, studentListObserver)
     }
 
     override fun studentItemClicked(student: User) {
-        val intent = Intent(this, ShowBorrowedBooks::class.java)
+        val intent = Intent(this, ShowBorrowedBooksActivity::class.java)
         intent.putExtra("USER DATA", student.username)
         startActivity(intent)
     }

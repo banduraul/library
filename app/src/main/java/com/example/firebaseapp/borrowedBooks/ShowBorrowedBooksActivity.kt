@@ -9,10 +9,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.Book
-import com.example.firebaseapp.dataClasses.User
-import com.google.firebase.firestore.FirebaseFirestore
 
-class ShowBorrowedBooks : AppCompatActivity(), LifecycleObserver {
+class ShowBorrowedBooksActivity : AppCompatActivity(), LifecycleObserver {
     private lateinit var booksRecyclerView: RecyclerView
     private lateinit var noBorrowedBooksTextView: TextView
     private lateinit var viewModel: BorrowedBooksViewModel
@@ -29,6 +27,8 @@ class ShowBorrowedBooks : AppCompatActivity(), LifecycleObserver {
         lifecycle.addObserver(this)
 
         viewModel = ViewModelProvider(this).get(BorrowedBooksViewModel::class.java)
+
+        viewModel.getBooks(studentUsername)
 
         booksRecyclerView = findViewById(R.id.books_recyclerview)
         booksRecyclerView.layoutManager = LinearLayoutManager(this)
