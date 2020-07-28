@@ -22,4 +22,8 @@ class StudentsViewModel: ViewModel() {
                 studentListLiveData.postValue(studentList)
             }
     }
+
+    init {
+        getStudents()
+    }
 }
