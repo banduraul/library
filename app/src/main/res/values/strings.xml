@@ -23,4 +23,5 @@
     <string name="there_are_no_books_available">There are no books available!</string>
     <string name="there_are_no_borrowed_books">There are no borrowed books!</string>
     <string name="there_are_no_students">There are no students!</string>
+    <string name="returnBook">Return</string>
 </resources>

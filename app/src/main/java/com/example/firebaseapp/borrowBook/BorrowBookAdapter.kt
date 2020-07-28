@@ -42,7 +42,7 @@ class BorrowBookAdapter : RecyclerView.Adapter<BorrowBookViewHolder>() {
                             firestore.collection("users").document(userUid).update("books", user.books!!).addOnCompleteListener { updateTask ->
                                 if (updateTask.isSuccessful) {
                                     removeItem(holder.adapterPosition)
-                                    Toast.makeText(it.context.applicationContext, "You have borrowed ${holder.borrowBookInfoTextView.text}!", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(it.context.applicationContext, "You have borrowed $name!", Toast.LENGTH_SHORT).show()
                                     if (books.isEmpty()) {
                                         noBooksTextView.visibility = View.VISIBLE
                                     }

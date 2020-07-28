@@ -6,15 +6,16 @@
     android:orientation="horizontal">
 
     <TextView
-        android:id="@+id/bookNumber"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"/>
-
-    <TextView
         android:id="@+id/bookString"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:layout_weight="1"/>
+
+    <Button
+        android:id="@+id/buttonReturnBook"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/returnBook"
+        android:layout_margin="16dp"/>
 </LinearLayout>

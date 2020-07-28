@@ -10,9 +10,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.Book
 
+lateinit var studentUsername: String
+lateinit var noBorrowedBooksTextView: TextView
+
 class ShowBorrowedBooksActivity : AppCompatActivity(), LifecycleObserver {
     private lateinit var booksRecyclerView: RecyclerView
-    private lateinit var noBorrowedBooksTextView: TextView
     private lateinit var viewModel: BorrowedBooksViewModel
     private lateinit var bookListObserver: Observer<ArrayList<Book>>
     private lateinit var adapter: BorrowedBooksAdapter
@@ -20,7 +22,7 @@ class ShowBorrowedBooksActivity : AppCompatActivity(), LifecycleObserver {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val studentUsername = intent.extras?.get("USER DATA").toString()
+        studentUsername = intent.extras?.get("USER DATA").toString()
         title = getString(R.string.students_borrowed_books, studentUsername)
         setContentView(R.layout.activity_show_borrowed_books)
 
