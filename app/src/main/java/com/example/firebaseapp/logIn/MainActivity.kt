@@ -7,7 +7,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.*
-import com.example.firebaseapp.LibrarianActivity
+import com.example.firebaseapp.librarian.LibrarianActivity
 import com.example.firebaseapp.R
 import com.example.firebaseapp.student.StudentActivity
 import com.example.firebaseapp.databinding.ActivityMainBinding

@@ -10,7 +10,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity android:name=".addBook.AddBookActivity"></activity>
-        <activity android:name=".LibrarianActivity" />
+        <activity android:name=".librarian.LibrarianActivity" />
         <activity android:name=".borrowBook.BorrowBookActivity" />
         <activity android:name=".borrowedBooks.ShowBorrowedBooksActivity" />
         <activity android:name=".showStudents.ShowStudentsActivity" />

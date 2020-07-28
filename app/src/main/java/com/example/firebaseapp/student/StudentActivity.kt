@@ -46,6 +46,8 @@ class StudentActivity : AppCompatActivity(), LifecycleObserver {
                 startActivity(intent)
             }
         }
+
+        viewModel.studentLiveData.observe(this, studentObserver)
     }
 
     override fun onBackPressed() {
