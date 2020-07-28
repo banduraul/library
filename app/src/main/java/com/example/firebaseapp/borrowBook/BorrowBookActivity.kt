@@ -16,6 +16,7 @@ class BorrowBookActivity : AppCompatActivity(), LifecycleObserver {
     private lateinit var borrowBookRecyclerView: RecyclerView
     private lateinit var viewModel: BorrowBookViewModel
     private lateinit var bookListObserver: Observer<ArrayList<Book>>
+    private lateinit var adapter: BorrowBookAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,6 +29,8 @@ class BorrowBookActivity : AppCompatActivity(), LifecycleObserver {
 
         borrowBookRecyclerView = findViewById(R.id.borrowBook_recyclerview)
         borrowBookRecyclerView.layoutManager = LinearLayoutManager(this)
+        adapter = BorrowBookAdapter()
+        borrowBookRecyclerView.adapter = adapter
 
         noBooksTextView = findViewById(R.id.noBooksTextView)
     }
@@ -43,7 +46,7 @@ class BorrowBookActivity : AppCompatActivity(), LifecycleObserver {
             if (it.isEmpty()) {
                 noBooksTextView.visibility = View.VISIBLE
             } else {
-                borrowBookRecyclerView.adapter = BorrowBookAdapter(it)
+                adapter.setData(it)
             }
         }
 

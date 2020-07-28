@@ -13,7 +13,9 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import org.w3c.dom.Text
 
-class BorrowBookAdapter(private val books: ArrayList<Book>): RecyclerView.Adapter<BorrowBookViewHolder>() {
+class BorrowBookAdapter : RecyclerView.Adapter<BorrowBookViewHolder>() {
+    private val books: ArrayList<Book> = ArrayList()
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BorrowBookViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.borrowbook_view_holder, parent, false)
@@ -25,7 +27,8 @@ class BorrowBookAdapter(private val books: ArrayList<Book>): RecyclerView.Adapte
     }
 
     override fun onBindViewHolder(holder: BorrowBookViewHolder, position: Int) {
-        holder.borrowBookInfoTextView.text = "${books[position].title} by ${books[position].author}"
+        val name = "${books[position].title} by ${books[position].author}"
+        holder.borrowBookInfoTextView.text = name
         holder.borrowBookBtn.setOnClickListener {
             books[position].borrowed = true
             val firestore = FirebaseFirestore.getInstance()
@@ -54,5 +57,11 @@ class BorrowBookAdapter(private val books: ArrayList<Book>): RecyclerView.Adapte
     private fun removeItem(position: Int) {
         books.removeAt(position)
         notifyItemRemoved(position)
+    }
+
+    fun setData(bookList: ArrayList<Book>) {
+        books.clear()
+        books.addAll(bookList)
+        notifyDataSetChanged()
     }
 }
