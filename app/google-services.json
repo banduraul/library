@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "459617212481",
+    "firebase_url": "https://firstfirebaseapp-9dcc7.firebaseio.com",
+    "project_id": "firstfirebaseapp-9dcc7",
+    "storage_bucket": "firstfirebaseapp-9dcc7.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:459617212481:android:a6f41d2c6dcc516a7a4ec0",
+        "android_client_info": {
+          "package_name": "com.example.firebaseapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "459617212481-93u36tjni6kur4q57lagtojva48jrjol.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCD-9r3bQjmIBXM_Zr1DD0hCvHKb1drbVI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "459617212481-93u36tjni6kur4q57lagtojva48jrjol.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

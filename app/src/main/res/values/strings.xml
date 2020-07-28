@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Library</string>
+    <string name="welcome">Welcome</string>
+    <string name="Email">Email</string>
+    <string name="Password">Password</string>
+    <string name="New_account">New Account</string>
+    <string name="Log_in">Log in</string>
+    <string name="Last_name">Last Name</string>
+    <string name="First_name">First Name</string>
+    <string name="Create_account">Create Account</string>
+    <string name="User_name">User Name</string>
+    <string name="student">Student</string>
+    <string name="librarian">Librarian</string>
+    <string name="borrow_book">Borrow Book</string>
+    <string name="show_borrowed_books">Show Borrowed Books</string>
+    <string name="students_borrowed_books">%1$s - Borrowed Books</string>
+    <string name="borrow">Borrow</string>
+    <string name="add_book">Add Book</string>
+    <string name="show_students">Show Students</string>
+    <string name="title">Title</string>
+    <string name="author">Author</string>
+    <string name="students">Students</string>
+    <string name="there_are_no_books_available">There are no books available!</string>
+    <string name="there_are_no_borrowed_books">There are no borrowed books!</string>
+    <string name="there_are_no_students">There are no students!</string>
+</resources>
