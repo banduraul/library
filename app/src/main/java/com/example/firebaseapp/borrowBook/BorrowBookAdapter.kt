@@ -13,8 +13,12 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import org.w3c.dom.Text
 
-class BorrowBookAdapter: RecyclerView.Adapter<BorrowBookViewHolder>() {
+class BorrowBookAdapter(private val clickListener: BooksListClickListener): RecyclerView.Adapter<BorrowBookViewHolder>() {
     private val books: ArrayList<Book> = ArrayList()
+
+    interface BooksListClickListener {
+        fun bookItemClicked(book: Book)
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BorrowBookViewHolder {
         val view = LayoutInflater.from(parent.context)
@@ -47,6 +51,7 @@ class BorrowBookAdapter: RecyclerView.Adapter<BorrowBookViewHolder>() {
                 }
             }
         }
+        holder.itemView.setOnClickListener { clickListener.bookItemClicked(books[position]) }
     }
 
     fun setData(bookList: ArrayList<Book>) {

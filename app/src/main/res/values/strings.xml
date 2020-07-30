@@ -24,4 +24,5 @@
     <string name="there_are_no_borrowed_books">There are no borrowed books!</string>
     <string name="there_are_no_students">There are no students!</string>
     <string name="returnBook">Return</string>
+    <string name="comments">%1$s by %2$s - comments</string>
 </resources>

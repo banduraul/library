@@ -1,5 +1,6 @@
 package com.example.firebaseapp.borrowBook
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -9,8 +10,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.Book
+import com.example.firebaseapp.showComments.ShowCommentsActivity
 
-class BorrowBookActivity: AppCompatActivity(), LifecycleObserver {
+class BorrowBookActivity: AppCompatActivity(), BorrowBookAdapter.BooksListClickListener, LifecycleObserver {
     private lateinit var borrowBookRecyclerView: RecyclerView
     private lateinit var viewModel: BorrowBookViewModel
     private lateinit var bookListObserver: Observer<ArrayList<Book>>
@@ -28,7 +30,7 @@ class BorrowBookActivity: AppCompatActivity(), LifecycleObserver {
 
         borrowBookRecyclerView = findViewById(R.id.borrowBook_recyclerview)
         borrowBookRecyclerView.layoutManager = LinearLayoutManager(this)
-        adapter = BorrowBookAdapter()
+        adapter = BorrowBookAdapter(this)
         borrowBookRecyclerView.adapter = adapter
 
         noBooksTextView = findViewById(R.id.noBooksTextView)
@@ -42,14 +44,21 @@ class BorrowBookActivity: AppCompatActivity(), LifecycleObserver {
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun initObservers() {
         bookListObserver = Observer {
+            adapter.setData(it)
             if (it.isEmpty()) {
                 noBooksTextView.visibility = View.VISIBLE
             } else {
-                adapter.setData(it)
                 noBooksTextView.visibility = View.INVISIBLE
             }
         }
 
         viewModel.bookListLiveData.observe(this, bookListObserver)
+    }
+
+    override fun bookItemClicked(book: Book) {
+        val intent = Intent(this, ShowCommentsActivity::class.java)
+        intent.putExtra("BOOK TITLE", book.title)
+        intent.putExtra("BOOK AUTHOR", book.author)
+        startActivity(intent)
     }
 }
