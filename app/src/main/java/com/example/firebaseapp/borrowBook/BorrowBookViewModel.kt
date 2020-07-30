@@ -10,20 +10,6 @@ class BorrowBookViewModel: ViewModel() {
     private lateinit var firestore: FirebaseFirestore
     val bookListLiveData = MutableLiveData<ArrayList<Book>>(ArrayList())
 
-    private fun getBooks() {
-        firestore = FirebaseFirestore.getInstance()
-        val bookList: ArrayList<Book> = ArrayList()
-
-        firestore.collection("books").whereEqualTo("borrowed", false)
-            .get().addOnSuccessListener { documents ->
-                for (document in documents) {
-                    val book = document.toObject(Book::class.java)
-                    bookList.add(book)
-                }
-                bookListLiveData.postValue(bookList)
-            }
-    }
-
     private fun registerBookLiveListener() {
         firestore = FirebaseFirestore.getInstance()
         firestore.collection("books").addSnapshotListener { value, error ->
@@ -63,7 +49,6 @@ class BorrowBookViewModel: ViewModel() {
     }
 
     init {
-        //getBooks()
         registerBookLiveListener()
     }
 }
