@@ -10,13 +10,12 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.Book
 
-lateinit var noBooksTextView: TextView
-
-class BorrowBookActivity : AppCompatActivity(), LifecycleObserver {
+class BorrowBookActivity: AppCompatActivity(), LifecycleObserver {
     private lateinit var borrowBookRecyclerView: RecyclerView
     private lateinit var viewModel: BorrowBookViewModel
     private lateinit var bookListObserver: Observer<ArrayList<Book>>
     private lateinit var adapter: BorrowBookAdapter
+    private lateinit var noBooksTextView: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,6 +46,7 @@ class BorrowBookActivity : AppCompatActivity(), LifecycleObserver {
                 noBooksTextView.visibility = View.VISIBLE
             } else {
                 adapter.setData(it)
+                noBooksTextView.visibility = View.INVISIBLE
             }
         }
 
