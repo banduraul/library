@@ -42,11 +42,7 @@ class BorrowedBooksAdapter(private val clickListener: BorrowedBooksListClickList
                                     user.books?.removeAt(position)
                                     firestore.collection("users").document(doc.id).update("books", user.books!!).addOnCompleteListener { updateTask ->
                                         if (updateTask.isSuccessful) {
-                                            removeItem(position)
                                             Toast.makeText(it.context.applicationContext, "You have returned ${text}!", Toast.LENGTH_SHORT).show()
-                                            if (books.isEmpty()) {
-                                                noBorrowedBooksTextView.visibility = View.VISIBLE
-                                            }
                                         }
                                     }
                                 }
@@ -55,12 +51,6 @@ class BorrowedBooksAdapter(private val clickListener: BorrowedBooksListClickList
                 }
         }
         holder.itemView.setOnClickListener { clickListener.borrowedBookItemClicked(books[position]) }
-    }
-
-    private fun removeItem(position: Int) {
-        books.removeAt(position)
-        notifyItemRemoved(position)
-        notifyItemRangeChanged(position, books.size)
     }
 
     fun setData(bookList: ArrayList<Book>) {

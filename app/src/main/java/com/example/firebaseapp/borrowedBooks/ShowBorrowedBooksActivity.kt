@@ -37,8 +37,6 @@ class ShowBorrowedBooksActivity : AppCompatActivity(), BorrowedBooksAdapter.Borr
 
         viewModel = ViewModelProvider(this).get(BorrowedBooksViewModel::class.java)
 
-        viewModel.getBooks(studentUsername)
-
         booksRecyclerView = findViewById(R.id.books_recyclerview)
         booksRecyclerView.layoutManager = LinearLayoutManager(this)
         adapter = BorrowedBooksAdapter(this)
@@ -57,10 +55,11 @@ class ShowBorrowedBooksActivity : AppCompatActivity(), BorrowedBooksAdapter.Borr
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun initObservers() {
         bookListObserver = Observer {
+            adapter.setData(it)
             if (it.isEmpty()) {
                 noBorrowedBooksTextView.visibility = View.VISIBLE
             } else {
-                adapter.setData(it)
+                noBorrowedBooksTextView.visibility = View.INVISIBLE
             }
         }
         commentObserver = Observer {

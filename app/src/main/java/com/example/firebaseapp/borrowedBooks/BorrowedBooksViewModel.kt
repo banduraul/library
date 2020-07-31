@@ -1,29 +1,57 @@
 package com.example.firebaseapp.borrowedBooks
 
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.firebaseapp.dataClasses.Book
 import com.example.firebaseapp.dataClasses.Comment
 import com.example.firebaseapp.dataClasses.ListOfComments
 import com.example.firebaseapp.dataClasses.User
+import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.FirebaseFirestore
 
 class BorrowedBooksViewModel: ViewModel() {
     private lateinit var firestore: FirebaseFirestore
-    val bookListLiveData = MutableLiveData<ArrayList<Book>>()
+    val bookListLiveData = MutableLiveData<ArrayList<Book>>(ArrayList())
     val commentLiveData = MutableLiveData<Boolean>()
     val commentErrorLiveData = MutableLiveData<String>()
 
-    fun getBooks(studentUsername: String) {
+    private fun registerBorrowedBookLiveListener() {
         firestore = FirebaseFirestore.getInstance()
-
-        firestore.collection("users").whereEqualTo("username", studentUsername)
-            .get().addOnSuccessListener { documents ->
-                for (document in documents) {
-                    val user = document.toObject(User::class.java)
-                    bookListLiveData.postValue(user.books)
-                }
+        firestore.collection("users").addSnapshotListener { value, error ->
+            if (error != null) {
+                Log.w("BORROWED_BOOK_DATA_ERR", error.localizedMessage!!)
             }
+            value?.let {
+                val borrowedBookList = ArrayList<Book>()
+                for (dc in it.documentChanges) {
+                    when (dc.type) {
+                        DocumentChange.Type.ADDED -> {
+                            val user = dc.document.toObject(User::class.java)
+                            user.username?.let { username ->
+                                if (username == studentUsername) {
+                                    user.books?.let { books ->
+                                        borrowedBookList.addAll(books)
+                                    }
+                                }
+                            }
+                        }
+                        DocumentChange.Type.MODIFIED -> {
+                            val user = dc.document.toObject(User::class.java)
+                            user.username?.let { username ->
+                                if (username == studentUsername) {
+                                    user.books?.let { books ->
+                                        borrowedBookList.addAll(books)
+                                    }
+                                }
+                            }
+                        }
+                        DocumentChange.Type.REMOVED -> Log.d("BOOK_REMOVED", dc.document.toString())
+                    }
+                }
+                bookListLiveData.postValue(borrowedBookList)
+            }
+        }
     }
 
     fun addComment(book: Book, comment: Comment) {
@@ -50,5 +78,9 @@ class BorrowedBooksViewModel: ViewModel() {
                 task.exception?.let { commentErrorLiveData.postValue(it.localizedMessage) }
             }
         }
+    }
+
+    init {
+        registerBorrowedBookLiveListener()
     }
 }
