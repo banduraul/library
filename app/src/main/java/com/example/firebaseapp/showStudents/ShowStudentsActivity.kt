@@ -44,10 +44,11 @@ class ShowStudentsActivity : AppCompatActivity(), StudentsAdapter.StudentsListCl
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun initObservers() {
         studentListObserver = Observer {
+            adapter.setData(it)
             if (it.isEmpty()) {
                 noStudentsTextView.visibility = View.VISIBLE
             } else {
-                adapter.setData(it)
+                noStudentsTextView.visibility = View.INVISIBLE
             }
         }
 
