@@ -10,8 +10,12 @@ import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.User
 import com.google.firebase.firestore.FirebaseFirestore
 
-class BorrowedBooksAdapter : RecyclerView.Adapter<BorrowedBooksViewHolder>() {
+class BorrowedBooksAdapter(private val clickListener: BorrowedBooksListClickListener): RecyclerView.Adapter<BorrowedBooksViewHolder>() {
     private val books: ArrayList<Book> = ArrayList()
+
+    interface BorrowedBooksListClickListener {
+        fun borrowedBookItemClicked(book: Book)
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BorrowedBooksViewHolder {
         val view = LayoutInflater.from(parent.context)
@@ -50,6 +54,7 @@ class BorrowedBooksAdapter : RecyclerView.Adapter<BorrowedBooksViewHolder>() {
                     }
                 }
         }
+        holder.itemView.setOnClickListener { clickListener.borrowedBookItemClicked(books[position]) }
     }
 
     private fun removeItem(position: Int) {

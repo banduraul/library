@@ -15,7 +15,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/students_recyclerview"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent"/>
     </FrameLayout>
 
     <TextView
@@ -25,5 +25,5 @@
         android:text="@string/there_are_no_students"
         android:visibility="invisible"
         app:layout_anchor="@+id/frameLayout3"
-        app:layout_anchorGravity="center" />
+        app:layout_anchorGravity="center"/>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.firebaseapp.dataClasses.Book
 import com.example.firebaseapp.dataClasses.Comment
+import com.example.firebaseapp.dataClasses.ListOfComments
 import com.google.firebase.firestore.FirebaseFirestore
 
 class AddBookViewModel: ViewModel() {
@@ -28,8 +29,7 @@ class AddBookViewModel: ViewModel() {
                         transaction.set(docRef, book)
 
                         val comRef = firestore.collection("comments").document(book.title)
-                        transaction.set(comRef, HashMap<String, Comment>())
-                        transaction.update(comRef, "comments", ArrayList<Comment>())
+                        transaction.set(comRef, ListOfComments())
                     }.addOnCompleteListener { task ->
                         if (task.isSuccessful) {
                             responseStatusLiveData.postValue(true)
