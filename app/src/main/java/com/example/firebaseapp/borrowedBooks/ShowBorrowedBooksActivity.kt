@@ -16,11 +16,11 @@ import com.example.firebaseapp.dataClasses.Book
 import com.example.firebaseapp.dataClasses.Comment
 
 lateinit var studentUsername: String
-lateinit var noBorrowedBooksTextView: TextView
 
 class ShowBorrowedBooksActivity : AppCompatActivity(), BorrowedBooksAdapter.BorrowedBooksListClickListener, LifecycleObserver {
     private lateinit var booksRecyclerView: RecyclerView
     private lateinit var viewModel: BorrowedBooksViewModel
+    private lateinit var noBorrowedBooksTextView: TextView
     private lateinit var bookListObserver: Observer<ArrayList<Book>>
     private lateinit var commentObserver: Observer<Boolean>
     private lateinit var commentErrorObserver: Observer<String>
