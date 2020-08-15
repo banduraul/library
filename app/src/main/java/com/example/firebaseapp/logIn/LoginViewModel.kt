@@ -6,7 +6,7 @@ import com.example.firebaseapp.dataClasses.User
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
-class MainViewModel: ViewModel() {
+class LoginViewModel: ViewModel() {
     val emailLiveData = MutableLiveData<String>()
     val passwordLiveData = MutableLiveData<String>()
     val responseStatusLiveData = MutableLiveData<Pair<Boolean, Boolean?>>()

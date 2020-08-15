@@ -13,9 +13,9 @@ import com.example.firebaseapp.student.StudentActivity
 import com.example.firebaseapp.databinding.ActivityMainBinding
 import com.example.firebaseapp.newAccount.NewAccountActivity
 
-class MainActivity : AppCompatActivity(), LifecycleObserver {
+class LoginActivity : AppCompatActivity(), LifecycleObserver {
 
-    private lateinit var viewModel: MainViewModel
+    private lateinit var viewModel: LoginViewModel
     private lateinit var binding: ActivityMainBinding
     private lateinit var emailObserver: Observer<String>
     private lateinit var passwordObserver: Observer<String>
@@ -31,9 +31,9 @@ class MainActivity : AppCompatActivity(), LifecycleObserver {
 
         lifecycle.addObserver(this)
 
-        viewModel = ViewModelProvider(this).get(MainViewModel::class.java)
+        viewModel = ViewModelProvider(this).get(LoginViewModel::class.java)
 
-        binding = DataBindingUtil.setContentView(this, R.layout.activity_main)
+        binding = DataBindingUtil.setContentView(this, R.layout.activity_login)
         binding.viewModel = viewModel
 
         binding.buttonNewAccount.setOnClickListener { startActivity(Intent(this, NewAccountActivity::class.java)) }

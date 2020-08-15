@@ -17,7 +17,7 @@
         <activity android:name=".showStudents.ShowStudentsActivity" />
         <activity android:name=".student.StudentActivity" />
         <activity android:name=".newAccount.NewAccountActivity" />
-        <activity android:name=".logIn.MainActivity">
+        <activity android:name=".logIn.LoginActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

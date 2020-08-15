@@ -5,12 +5,12 @@
     <data>
         <variable
             name="viewModel"
-            type="com.example.firebaseapp.logIn.MainViewModel"/>
+            type="com.example.firebaseapp.logIn.LoginViewModel"/>
     </data>
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".logIn.MainActivity">
+        tools:context=".logIn.LoginActivity">
 
         <EditText
             android:id="@+id/passwordEditText"
