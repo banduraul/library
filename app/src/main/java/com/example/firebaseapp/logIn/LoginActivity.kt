@@ -7,16 +7,16 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.*
-import com.example.firebaseapp.librarian.LibrarianActivity
 import com.example.firebaseapp.R
-import com.example.firebaseapp.student.StudentActivity
-import com.example.firebaseapp.databinding.ActivityMainBinding
+import com.example.firebaseapp.databinding.ActivityLoginBinding
+import com.example.firebaseapp.librarian.LibrarianActivity
 import com.example.firebaseapp.newAccount.NewAccountActivity
+import com.example.firebaseapp.student.StudentActivity
 
 class LoginActivity : AppCompatActivity(), LifecycleObserver {
 
     private lateinit var viewModel: LoginViewModel
-    private lateinit var binding: ActivityMainBinding
+    private lateinit var binding: ActivityLoginBinding
     private lateinit var emailObserver: Observer<String>
     private lateinit var passwordObserver: Observer<String>
     private lateinit var statusObserver: Observer<Pair<Boolean, Boolean?>>

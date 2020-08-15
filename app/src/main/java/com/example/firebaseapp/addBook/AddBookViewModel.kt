@@ -3,7 +3,6 @@ package com.example.firebaseapp.addBook
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.firebaseapp.dataClasses.Book
-import com.example.firebaseapp.dataClasses.Comment
 import com.example.firebaseapp.dataClasses.ListOfComments
 import com.google.firebase.firestore.FirebaseFirestore
 

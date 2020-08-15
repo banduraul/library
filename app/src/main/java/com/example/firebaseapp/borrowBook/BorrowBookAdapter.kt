@@ -1,17 +1,14 @@
 package com.example.firebaseapp.borrowBook
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
-import com.example.firebaseapp.dataClasses.Book
 import com.example.firebaseapp.R
+import com.example.firebaseapp.dataClasses.Book
 import com.example.firebaseapp.dataClasses.User
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import org.w3c.dom.Text
 
 class BorrowBookAdapter(private val clickListener: BooksListClickListener): RecyclerView.Adapter<BorrowBookViewHolder>() {
     private val books: ArrayList<Book> = ArrayList()

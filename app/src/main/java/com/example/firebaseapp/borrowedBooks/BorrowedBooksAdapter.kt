@@ -1,12 +1,11 @@
 package com.example.firebaseapp.borrowedBooks
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
-import com.example.firebaseapp.dataClasses.Book
 import com.example.firebaseapp.R
+import com.example.firebaseapp.dataClasses.Book
 import com.example.firebaseapp.dataClasses.User
 import com.google.firebase.firestore.FirebaseFirestore
 
