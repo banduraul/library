@@ -26,9 +26,9 @@ class NewAccountViewModel: ViewModel() {
                             if (authTask.result != null && authTask.result!!.user != null) {
                                 val user =
                                     User(
-                                        username = userNameLiveData.value!!,
-                                        email = emailLiveData.value!!,
-                                        password = passwordLiveData.value!!,
+                                        username = userNameLiveData.value!!.trim(),
+                                        email = emailLiveData.value!!.trim(),
+                                        password = passwordLiveData.value!!.trim(),
                                         student = isStudentLiveData.value!!,
                                         books = if (isStudentLiveData.value!!) ArrayList() else null
                                     )

@@ -79,13 +79,23 @@ class ShowBorrowedBooksActivity : AppCompatActivity(), BorrowedBooksAdapter.Borr
     override fun borrowedBookItemClicked(book: Book) {
         val commentEditText = EditText(this)
         commentEditText.inputType = InputType.TYPE_CLASS_TEXT
-        AlertDialog.Builder(this)
+        val alertDialog = AlertDialog.Builder(this)
             .setTitle("What do you think about ${book.title} by ${book.author}?")
             .setView(commentEditText)
-            .setPositiveButton(R.string.add_comment) { dialog, _ ->
-                val comment = Comment(studentUsername, commentEditText.text.toString())
-                viewModel.addComment(book, comment)
-                dialog.dismiss()
-            }.create().show()
+            .setPositiveButton(R.string.add_comment) { _, _ ->
+                if (commentEditText.text.toString().trim() != "") {
+                    val comment = Comment(studentUsername, commentEditText.text.toString().trim())
+                    viewModel.addComment(book, comment)
+                }
+            }.create()
+
+        alertDialog.show()
+        alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if (commentEditText.text.toString().trim() != "") {
+                alertDialog.dismiss()
+            } else {
+                Toast.makeText(this, "The comment can't be empty!", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 }
