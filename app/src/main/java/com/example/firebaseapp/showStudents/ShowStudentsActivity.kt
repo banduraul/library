@@ -12,7 +12,7 @@ import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.User
 import com.example.firebaseapp.borrowedBooks.ShowBorrowedBooksActivity
 
-class ShowStudentsActivity : AppCompatActivity(), StudentsAdapter.StudentsListClickListener, LifecycleObserver {
+class ShowStudentsActivity : AppCompatActivity(), /*StudentsAdapter.StudentsListClickListener,*/ LifecycleObserver {
     private lateinit var studentsRecyclerView: RecyclerView
     private lateinit var noStudentsTextView: TextView
     private lateinit var viewModel: StudentsViewModel
@@ -30,7 +30,7 @@ class ShowStudentsActivity : AppCompatActivity(), StudentsAdapter.StudentsListCl
 
         studentsRecyclerView = findViewById(R.id.students_recyclerview)
         studentsRecyclerView.layoutManager = LinearLayoutManager(this)
-        adapter = StudentsAdapter(this)
+        adapter = StudentsAdapter(/*this*/)
         studentsRecyclerView.adapter = adapter
 
         noStudentsTextView = findViewById(R.id.noStudentsTextView)
@@ -55,9 +55,9 @@ class ShowStudentsActivity : AppCompatActivity(), StudentsAdapter.StudentsListCl
         viewModel.studentListLiveData.observe(this, studentListObserver)
     }
 
-    override fun studentItemClicked(student: User) {
-        val intent = Intent(this, ShowBorrowedBooksActivity::class.java)
-        intent.putExtra("USER DATA", student.username)
-        startActivity(intent)
-    }
+//    override fun studentItemClicked(student: User) {
+//        val intent = Intent(this, ShowBorrowedBooksActivity::class.java)
+//        intent.putExtra("USER DATA", student.username)
+//        startActivity(intent)
+//    }
 }

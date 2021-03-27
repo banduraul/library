@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/addBookFragment"
+        android:title="@string/add_book"
+        android:icon="@drawable/ic_add_book"/>
+    <item
+        android:id="@+id/showStudentsFragment"
+        android:title="@string/show_students"
+        android:icon="@drawable/ic_show_students"/>
+</menu>

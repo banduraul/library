@@ -1,30 +1,27 @@
 package com.example.firebaseapp.librarian
 
-import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import androidx.navigation.NavController
+import androidx.navigation.findNavController
+import androidx.navigation.ui.setupWithNavController
 import com.example.firebaseapp.R
-import com.example.firebaseapp.addBook.AddBookActivity
-import com.example.firebaseapp.showStudents.ShowStudentsActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.firebase.auth.FirebaseAuth
 
 class LibrarianActivity : AppCompatActivity() {
-    private lateinit var addBookBtn: Button
-    private lateinit var showStudentsBtn: Button
+    private lateinit var bottomNavigationView: BottomNavigationView
+    private lateinit var navController: NavController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        setContentView(R.layout.activity_librarian)
         setTitle(R.string.librarian)
 
-        setContentView(R.layout.activity_bibliotecar)
+        bottomNavigationView = findViewById(R.id.bottomNavigationView)
+        navController = findNavController(R.id.fragment)
 
-        addBookBtn = findViewById(R.id.buttonAddBook)
-        showStudentsBtn = findViewById(R.id.buttonShowStudents)
-
-        addBookBtn.setOnClickListener { startActivity(Intent(this, AddBookActivity::class.java)) }
-        showStudentsBtn.setOnClickListener { startActivity(Intent(this, ShowStudentsActivity::class.java)) }
+        bottomNavigationView.setupWithNavController(navController)
     }
 
     override fun onBackPressed() {

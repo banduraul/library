@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph1"
+    app:startDestination="@id/addBookFragment">
+
+    <fragment
+        android:id="@+id/addBookFragment"
+        android:name="com.example.firebaseapp.addBook.AddBookFragment"
+        android:label="fragment_borrow_book"
+        tools:layout="@layout/fragment_add_book" />
+    <fragment
+        android:id="@+id/showStudentsFragment"
+        android:name="com.example.firebaseapp.ShowStudentsFragment"
+        android:label="fragment_borrowed_books"
+        tools:layout="@layout/fragment_show_students" />
+</navigation>

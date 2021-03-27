@@ -17,10 +17,10 @@ class StudentsViewModel: ViewModel() {
             if (error != null) {
                 Log.w("USERS_DATA_ERROR", error.localizedMessage!!)
             }
-            value?.let {
+            value?.let { querySnapshot ->
                 val studentList = ArrayList<User>()
                 studentList.addAll(studentListLiveData.value!!)
-                for (dc in it.documentChanges) {
+                for (dc in querySnapshot.documentChanges) {
                     when (dc.type) {
                         DocumentChange.Type.ADDED -> {
                             val user = dc.document.toObject(User::class.java)
