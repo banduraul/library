@@ -12,7 +12,7 @@
         tools:layout="@layout/fragment_add_book" />
     <fragment
         android:id="@+id/showStudentsFragment"
-        android:name="com.example.firebaseapp.ShowStudentsFragment"
+        android:name="com.example.firebaseapp.showStudents.ShowStudentsFragment"
         android:label="fragment_borrowed_books"
         tools:layout="@layout/fragment_show_students" />
 </navigation>

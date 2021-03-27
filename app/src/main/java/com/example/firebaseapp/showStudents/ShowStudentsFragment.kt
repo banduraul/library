@@ -1,4 +1,4 @@
-package com.example.firebaseapp
+package com.example.firebaseapp.showStudents
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -9,9 +9,8 @@ import android.widget.TextView
 import androidx.lifecycle.*
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.User
-import com.example.firebaseapp.showStudents.StudentsAdapter
-import com.example.firebaseapp.showStudents.StudentsViewModel
 
 class ShowStudentsFragment : Fragment(), LifecycleObserver {
     private lateinit var studentsRecyclerView: RecyclerView
