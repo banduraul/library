@@ -14,12 +14,10 @@ import com.example.firebaseapp.databinding.FragmentAddBookBinding
 
 class AddBookFragment : Fragment(), LifecycleObserver {
     private lateinit var viewModel: AddBookViewModel
-    private lateinit var binding: FragmentAddBookBinding
     private lateinit var bookTitleObserver: Observer<String>
     private lateinit var bookAuthorObserver: Observer<String>
     private lateinit var statusObserver: Observer<Boolean>
     private lateinit var errorObserver: Observer<String>
-    private lateinit var addBookBtn: Button
     private var bookTitleFlag = false
     private var bookAuthorFlag = false
 
@@ -33,9 +31,10 @@ class AddBookFragment : Fragment(), LifecycleObserver {
     ): View? {
         viewModel = ViewModelProvider(this).get(AddBookViewModel::class.java)
 
-        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_add_book, container, false)
+        val binding: FragmentAddBookBinding = DataBindingUtil.inflate(inflater, R.layout.fragment_add_book, container, false)
         binding.viewModel = viewModel
-        addBookBtn = binding.root.findViewById(R.id.buttonAddBook)
+
+        val addBookBtn: Button = binding.root.findViewById(R.id.buttonAddBook)
         addBookBtn.setOnClickListener { onAddBookClick() }
         return binding.root
     }
