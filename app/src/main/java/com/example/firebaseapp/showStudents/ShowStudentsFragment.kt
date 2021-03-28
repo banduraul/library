@@ -13,11 +13,11 @@ import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.User
 
 class ShowStudentsFragment : Fragment(), LifecycleObserver {
-    private lateinit var studentsRecyclerView: RecyclerView
-    private lateinit var noStudentsTextView: TextView
+    private var studentsRecyclerView: RecyclerView? = null
+    private var noStudentsTextView: TextView? = null
     private lateinit var viewModel: StudentsViewModel
     private lateinit var studentListObserver: Observer<ArrayList<User>>
-    private lateinit var adapter: StudentsAdapter
+    private var adapter: StudentsAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,9 +32,9 @@ class ShowStudentsFragment : Fragment(), LifecycleObserver {
         val view = inflater.inflate(R.layout.fragment_show_students, container, false)
 
         studentsRecyclerView = view.findViewById(R.id.students_recyclerview)
-        studentsRecyclerView.layoutManager = LinearLayoutManager(requireActivity())
+        studentsRecyclerView?.layoutManager = LinearLayoutManager(requireActivity())
         adapter = StudentsAdapter()
-        studentsRecyclerView.adapter = adapter
+        studentsRecyclerView?.adapter = adapter!!
 
         noStudentsTextView = view.findViewById(R.id.noStudentsTextView)
 
@@ -54,11 +54,11 @@ class ShowStudentsFragment : Fragment(), LifecycleObserver {
     @OnLifecycleEvent(Lifecycle.Event.ON_CREATE)
     fun initObservers() {
         studentListObserver = Observer {
-            adapter.setData(it)
+            adapter?.setData(it)
             if (it.isEmpty()) {
-                noStudentsTextView.visibility = View.VISIBLE
+                noStudentsTextView?.visibility = View.VISIBLE
             } else {
-                noStudentsTextView.visibility = View.INVISIBLE
+                noStudentsTextView?.visibility = View.INVISIBLE
             }
         }
 

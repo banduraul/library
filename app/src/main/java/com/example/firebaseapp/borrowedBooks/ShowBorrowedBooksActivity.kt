@@ -15,7 +15,7 @@ import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.Book
 import com.example.firebaseapp.dataClasses.Comment
 
-lateinit var studentUsername: String
+//lateinit var studentUsername: String
 
 class ShowBorrowedBooksActivity : AppCompatActivity(), BorrowedBooksAdapter.BorrowedBooksListClickListener, LifecycleObserver {
     private lateinit var booksRecyclerView: RecyclerView
@@ -29,8 +29,8 @@ class ShowBorrowedBooksActivity : AppCompatActivity(), BorrowedBooksAdapter.Borr
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        studentUsername = intent.extras?.get("USER DATA").toString()
-        title = getString(R.string.students_borrowed_books, studentUsername)
+        //studentUsername = intent.extras?.get("USER DATA").toString()
+        //title = getString(R.string.students_borrowed_books, studentUsername)
         setContentView(R.layout.activity_show_borrowed_books)
 
         lifecycle.addObserver(this)
@@ -87,8 +87,8 @@ class ShowBorrowedBooksActivity : AppCompatActivity(), BorrowedBooksAdapter.Borr
         alertDialog.show()
         alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             if (commentEditText.text.toString().trim() != "") {
-                val comment = Comment(studentUsername, commentEditText.text.toString().trim())
-                viewModel.addComment(book, comment)
+                //val comment = Comment(studentUsername, commentEditText.text.toString().trim())
+                //viewModel.addComment(book, comment)
                 alertDialog.dismiss()
             } else {
                 Toast.makeText(this, "The comment can't be empty!", Toast.LENGTH_SHORT).show()

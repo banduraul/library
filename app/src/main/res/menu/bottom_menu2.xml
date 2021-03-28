@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/borrowBookFragment"
+        android:title="@string/borrow_book"
+        android:icon="@drawable/ic_borrow_book"/>
+    <item
+        android:id="@+id/borrowedBooksFragment"
+        android:title="@string/borrowed_books"
+        android:icon="@drawable/ic_borrowed_books"/>
+</menu>
