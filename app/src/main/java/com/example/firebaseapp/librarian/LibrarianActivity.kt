@@ -1,6 +1,7 @@
 package com.example.firebaseapp.librarian
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
@@ -25,7 +26,12 @@ class LibrarianActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        super.onBackPressed()
-        FirebaseAuth.getInstance().signOut()
+        if (bottomNavigationView.selectedItemId == R.id.showStudentsFragment) {
+            supportFragmentManager.popBackStack()
+            bottomNavigationView.selectedItemId = R.id.addBookFragment
+        } else {
+            super.onBackPressed()
+            FirebaseAuth.getInstance().signOut()
+        }
     }
 }
