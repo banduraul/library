@@ -16,7 +16,6 @@ class AddBookViewModel: ViewModel() {
 
     fun addNewBook() {
         firestore.collection("books").whereEqualTo("title", bookTitleLiveData.value!!.trim())
-            .whereEqualTo("author", bookAuthorLiveData.value!!.trim())
             .get().addOnSuccessListener { querySnapshot ->
                 if (querySnapshot.isEmpty) {
                     val book = Book(
@@ -39,7 +38,7 @@ class AddBookViewModel: ViewModel() {
                     }
                 } else {
                     responseStatusLiveData.postValue(false)
-                    responseErrorMessageLiveData.postValue("This book already exists!")
+                    responseErrorMessageLiveData.postValue("A book with this title already exists!")
                 }
             }
     }

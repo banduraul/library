@@ -19,10 +19,6 @@ class ShowStudentsFragment : Fragment(), LifecycleObserver {
     private lateinit var studentListObserver: Observer<ArrayList<User>>
     private var adapter: StudentsAdapter? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -70,11 +66,5 @@ class ShowStudentsFragment : Fragment(), LifecycleObserver {
         }
 
         viewModel.studentListLiveData.observe(this, studentListObserver)
-    }
-
-    companion object {
-        fun newInstance(): ShowStudentsFragment {
-            return ShowStudentsFragment()
-        }
     }
 }

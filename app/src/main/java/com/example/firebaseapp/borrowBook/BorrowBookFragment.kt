@@ -21,10 +21,6 @@ class BorrowBookFragment : Fragment(), BorrowBookAdapter.BooksListClickListener,
     private var adapter: BorrowBookAdapter? = null
     private  var noBooksTextView: TextView? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -79,11 +75,5 @@ class BorrowBookFragment : Fragment(), BorrowBookAdapter.BooksListClickListener,
         intent.putExtra("BOOK TITLE", book.title)
         intent.putExtra("BOOK AUTHOR", book.author)
         startActivity(intent)
-    }
-
-    companion object {
-        fun newInstance(): BorrowBookFragment {
-            return BorrowBookFragment()
-        }
     }
 }

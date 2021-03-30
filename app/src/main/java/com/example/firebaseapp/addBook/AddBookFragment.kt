@@ -21,10 +21,6 @@ class AddBookFragment : Fragment(), LifecycleObserver {
     private var bookTitleFlag = false
     private var bookAuthorFlag = false
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -74,12 +70,6 @@ class AddBookFragment : Fragment(), LifecycleObserver {
             viewModel.addNewBook()
         } else {
             Toast.makeText(requireActivity(), "All fields are mandatory!", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    companion object {
-        fun newInstance(): AddBookFragment {
-            return AddBookFragment()
         }
     }
 }

@@ -30,10 +30,6 @@ class BorrowedBooksFragment : Fragment(), BorrowedBooksAdapter.BorrowedBooksList
     private lateinit var studentObserver: Observer<User>
     private var adapter: BorrowedBooksAdapter? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -115,12 +111,6 @@ class BorrowedBooksFragment : Fragment(), BorrowedBooksAdapter.BorrowedBooksList
             } else {
                 Toast.makeText(requireActivity(), "The comment can't be empty!", Toast.LENGTH_SHORT).show()
             }
-        }
-    }
-
-    companion object {
-        fun newInstance(): BorrowedBooksFragment {
-            return BorrowedBooksFragment()
         }
     }
 }
