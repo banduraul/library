@@ -46,6 +46,13 @@ class ShowStudentsFragment : Fragment(), LifecycleObserver {
         lifecycle.addObserver(this)
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        studentsRecyclerView = null
+        noStudentsTextView = null
+        adapter = null
+    }
+
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
     fun removeObservers() {
         viewModel.studentListLiveData.removeObserver(studentListObserver)
