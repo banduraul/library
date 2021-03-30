@@ -14,6 +14,7 @@ import com.example.firebaseapp.databinding.FragmentAddBookBinding
 
 class AddBookFragment : Fragment(), LifecycleObserver {
     private lateinit var viewModel: AddBookViewModel
+    private lateinit var binding: FragmentAddBookBinding
     private lateinit var bookTitleObserver: Observer<String>
     private lateinit var bookAuthorObserver: Observer<String>
     private lateinit var statusObserver: Observer<Boolean>
@@ -27,7 +28,7 @@ class AddBookFragment : Fragment(), LifecycleObserver {
     ): View? {
         viewModel = ViewModelProvider(this).get(AddBookViewModel::class.java)
 
-        val binding: FragmentAddBookBinding = DataBindingUtil.inflate(inflater, R.layout.fragment_add_book, container, false)
+        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_add_book, container, false)
         binding.viewModel = viewModel
 
         val addBookBtn: Button = binding.root.findViewById(R.id.buttonAddBook)
@@ -55,6 +56,9 @@ class AddBookFragment : Fragment(), LifecycleObserver {
         statusObserver = Observer {
             if (it) {
                 Toast.makeText(requireActivity(), "The book was successfully added!", Toast.LENGTH_SHORT).show()
+                binding.bookTitleEditText.text.clear()
+                binding.bookAuthorEditText.text.clear()
+                binding.bookAuthorEditText.clearFocus()
             }
         }
         errorObserver = Observer { Toast.makeText(requireActivity(), viewModel.responseErrorMessageLiveData.value!!, Toast.LENGTH_SHORT).show() }

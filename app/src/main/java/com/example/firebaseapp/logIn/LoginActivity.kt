@@ -14,7 +14,6 @@ import com.example.firebaseapp.newAccount.NewAccountActivity
 import com.example.firebaseapp.student.StudentActivity
 
 class LoginActivity : AppCompatActivity(), LifecycleObserver {
-
     private lateinit var viewModel: LoginViewModel
     private lateinit var binding: ActivityLoginBinding
     private lateinit var emailObserver: Observer<String>
@@ -58,6 +57,9 @@ class LoginActivity : AppCompatActivity(), LifecycleObserver {
                 } else {
                     startActivity(Intent(this, LibrarianActivity::class.java))
                 }
+                binding.emailEditText.text.clear()
+                binding.passwordEditText.text.clear()
+                binding.passwordEditText.clearFocus()
             }
         }
         errorObserver = Observer { Toast.makeText(this, viewModel.responseErrorMessageLiveData.value!!, Toast.LENGTH_SHORT).show() }
