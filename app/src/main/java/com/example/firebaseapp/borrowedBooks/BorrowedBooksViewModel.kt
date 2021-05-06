@@ -87,18 +87,7 @@ class BorrowedBooksViewModel: ViewModel() {
         }
     }
 
-//    private fun getStudent() {
-//        firestore = FirebaseFirestore.getInstance()
-//        val userUid = FirebaseAuth.getInstance().currentUser!!.uid
-//        firestore.collection("users").document(userUid)
-//            .get().addOnSuccessListener { documentSnapshot ->
-//                val user = documentSnapshot.toObject(User::class.java)!!
-//                studentLiveData.postValue(user)
-//            }
-//    }
-
     init {
-        //getStudent()
         registerBorrowedBookLiveListener()
     }
 }
