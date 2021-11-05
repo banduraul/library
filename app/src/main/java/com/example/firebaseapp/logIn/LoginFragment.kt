@@ -1,21 +1,16 @@
 package com.example.firebaseapp.logIn
 
-import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.*
-import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
 import com.example.firebaseapp.R
 import com.example.firebaseapp.databinding.FragmentLoginBinding
-import com.example.firebaseapp.librarian.LibrarianActivity
-import com.example.firebaseapp.newAccount.NewAccountActivity
-import com.example.firebaseapp.student.StudentActivity
 
 class LoginFragment : Fragment(), LifecycleObserver {
     private lateinit var viewModel: LoginViewModel

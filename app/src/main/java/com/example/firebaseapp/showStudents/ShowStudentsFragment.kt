@@ -1,11 +1,11 @@
 package com.example.firebaseapp.showStudents
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.*
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -30,7 +30,7 @@ class ShowStudentsFragment : Fragment(), LifecycleObserver {
         studentsRecyclerView = view.findViewById(R.id.students_recyclerview)
         studentsRecyclerView?.layoutManager = LinearLayoutManager(requireActivity())
         adapter = StudentsAdapter()
-        studentsRecyclerView?.adapter = adapter!!
+        studentsRecyclerView?.adapter = adapter
 
         noStudentsTextView = view.findViewById(R.id.noStudentsTextView)
 

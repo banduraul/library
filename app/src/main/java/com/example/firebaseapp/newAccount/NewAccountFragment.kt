@@ -1,16 +1,15 @@
 package com.example.firebaseapp.newAccount
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.*
 import androidx.navigation.fragment.findNavController
 import com.example.firebaseapp.R
-import com.example.firebaseapp.databinding.ActivityNewAccountBinding
 import com.example.firebaseapp.databinding.FragmentNewAccountBinding
 
 class NewAccountFragment : Fragment(), LifecycleObserver {
@@ -66,6 +65,7 @@ class NewAccountFragment : Fragment(), LifecycleObserver {
         passwordObserver = Observer { passwordFlag = it != "" }
         statusObserver = Observer {
             if (it) {
+                Toast.makeText(requireActivity(), "Account successfully created!", Toast.LENGTH_SHORT).show()
                 findNavController().navigate(R.id.action_newAccountFragment_to_loginFragment)
             }
         }

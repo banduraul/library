@@ -22,12 +22,23 @@
         android:id="@+id/studentFragment"
         android:name="com.example.firebaseapp.student.StudentFragment"
         android:label="fragment_student"
-        tools:layout="@layout/fragment_student" />
+        tools:layout="@layout/fragment_student" >
+        <action
+            android:id="@+id/action_studentFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_studentFragment_to_showCommentsFragment"
+            app:destination="@id/showCommentsFragment" />
+    </fragment>
     <fragment
         android:id="@+id/librarianFragment"
         android:name="com.example.firebaseapp.librarian.LibrarianFragment"
         android:label="fragment_librarian"
-        tools:layout="@layout/fragment_librarian" />
+        tools:layout="@layout/fragment_librarian" >
+        <action
+            android:id="@+id/action_librarianFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
     <fragment
         android:id="@+id/newAccountFragment"
         android:name="com.example.firebaseapp.newAccount.NewAccountFragment"
@@ -35,5 +46,21 @@
         <action
             android:id="@+id/action_newAccountFragment_to_loginFragment"
             app:destination="@id/loginFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/showCommentsFragment"
+        android:name="com.example.firebaseapp.showComments.ShowCommentsFragment"
+        android:label="ShowCommentsFragment" >
+        <argument
+            android:name="bookTitle"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="bookAuthor"
+            app:argType="string"
+            app:nullable="true" />
+        <action
+            android:id="@+id/action_showCommentsFragment_to_studentFragment"
+            app:destination="@id/studentFragment" />
     </fragment>
 </navigation>

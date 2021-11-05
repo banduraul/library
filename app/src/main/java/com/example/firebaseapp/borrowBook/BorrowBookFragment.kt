@@ -1,6 +1,5 @@
 package com.example.firebaseapp.borrowBook
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -8,11 +7,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.lifecycle.*
+import androidx.navigation.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.firebaseapp.R
 import com.example.firebaseapp.dataClasses.Book
-import com.example.firebaseapp.showComments.ShowCommentsActivity
+import com.example.firebaseapp.student.StudentFragmentDirections
 
 class BorrowBookFragment : Fragment(), BorrowBookAdapter.BooksListClickListener, LifecycleObserver {
     private var borrowBookRecyclerView: RecyclerView? = null
@@ -71,9 +71,6 @@ class BorrowBookFragment : Fragment(), BorrowBookAdapter.BooksListClickListener,
     }
 
     override fun bookItemClicked(book: Book) {
-        val intent = Intent(requireActivity(), ShowCommentsActivity::class.java)
-        intent.putExtra("BOOK TITLE", book.title)
-        intent.putExtra("BOOK AUTHOR", book.author)
-        startActivity(intent)
+        requireActivity().findNavController(R.id.fragment3).navigate(StudentFragmentDirections.actionStudentFragmentToShowCommentsFragment(book.title, book.author))
     }
 }
