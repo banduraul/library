@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph3"
+    app:startDestination="@id/loginFragment">
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.firebaseapp.logIn.LoginFragment"
+        android:label="LoginFragment" >
+        <action
+            android:id="@+id/action_loginFragment_to_librarianFragment"
+            app:destination="@id/librarianFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_studentFragment"
+            app:destination="@id/studentFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_newAccountFragment"
+            app:destination="@id/newAccountFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/studentFragment"
+        android:name="com.example.firebaseapp.student.StudentFragment"
+        android:label="fragment_student"
+        tools:layout="@layout/fragment_student" />
+    <fragment
+        android:id="@+id/librarianFragment"
+        android:name="com.example.firebaseapp.librarian.LibrarianFragment"
+        android:label="fragment_librarian"
+        tools:layout="@layout/fragment_librarian" />
+    <fragment
+        android:id="@+id/newAccountFragment"
+        android:name="com.example.firebaseapp.newAccount.NewAccountFragment"
+        android:label="NewAccountFragment" >
+        <action
+            android:id="@+id/action_newAccountFragment_to_loginFragment"
+            app:destination="@id/loginFragment" />
+    </fragment>
+</navigation>

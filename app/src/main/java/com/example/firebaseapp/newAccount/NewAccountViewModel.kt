@@ -8,7 +8,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 
 fun encrypt(pass: String): String {
     var newPass = ""
-    pass.forEach { newPass += it + it.toInt() % 10 }
+    pass.forEach { newPass += it + it.code % 10 }
     return newPass
 }
 

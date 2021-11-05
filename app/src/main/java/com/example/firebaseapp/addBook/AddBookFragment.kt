@@ -14,7 +14,7 @@ import com.example.firebaseapp.databinding.FragmentAddBookBinding
 
 class AddBookFragment : Fragment(), LifecycleObserver {
     private lateinit var viewModel: AddBookViewModel
-    private lateinit var binding: FragmentAddBookBinding
+    private var binding: FragmentAddBookBinding? = null
     private lateinit var bookTitleObserver: Observer<String>
     private lateinit var bookAuthorObserver: Observer<String>
     private lateinit var statusObserver: Observer<Boolean>
@@ -29,16 +29,21 @@ class AddBookFragment : Fragment(), LifecycleObserver {
         viewModel = ViewModelProvider(this).get(AddBookViewModel::class.java)
 
         binding = DataBindingUtil.inflate(inflater, R.layout.fragment_add_book, container, false)
-        binding.viewModel = viewModel
+        binding!!.viewModel = viewModel
 
-        val addBookBtn: Button = binding.root.findViewById(R.id.buttonAddBook)
+        val addBookBtn: Button = binding!!.root.findViewById(R.id.buttonAddBook)
         addBookBtn.setOnClickListener { onAddBookClick() }
-        return binding.root
+        return binding?.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         lifecycle.addObserver(this)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        binding = null
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
@@ -56,9 +61,9 @@ class AddBookFragment : Fragment(), LifecycleObserver {
         statusObserver = Observer {
             if (it) {
                 Toast.makeText(requireActivity(), "The book was successfully added!", Toast.LENGTH_SHORT).show()
-                binding.bookTitleEditText.text.clear()
-                binding.bookAuthorEditText.text.clear()
-                binding.bookAuthorEditText.clearFocus()
+                binding!!.bookTitleEditText.text.clear()
+                binding!!.bookAuthorEditText.text.clear()
+                binding!!.bookAuthorEditText.clearFocus()
             }
         }
         errorObserver = Observer { Toast.makeText(requireActivity(), viewModel.responseErrorMessageLiveData.value!!, Toast.LENGTH_SHORT).show() }

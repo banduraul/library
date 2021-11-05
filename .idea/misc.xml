@@ -3,13 +3,18 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
-        <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/activity_new_account.xml" value="0.21557971014492755" />
+        <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/activity_main.xml" value="0.2609375" />
+        <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/activity_new_account.xml" value="0.2" />
         <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/activity_show_comments.xml" value="0.21557971014492755" />
         <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/activity_student.xml" value="0.21557971014492755" />
         <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/books_view_holder.xml" value="0.21557971014492755" />
         <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/borrowbook_view_holder.xml" value="0.21557971014492755" />
         <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/comments_view_holder.xml" value="0.21557971014492755" />
         <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/fragment_borrow_book.xml" value="0.21557971014492755" />
+        <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/fragment_librarian.xml" value="0.2" />
+        <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/fragment_login.xml" value="0.1337386018237082" />
+        <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/fragment_new_account.xml" value="0.1337386018237082" />
+        <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/layout/fragment_student.xml" value="0.275" />
         <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/menu/bottom_menu1.xml" value="0.275" />
         <entry key="..\:/Info/AndroidStudioProjects/Library/app/src/main/res/menu/bottom_menu2.xml" value="0.275" />
       </map>
