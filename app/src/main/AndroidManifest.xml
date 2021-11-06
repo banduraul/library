@@ -18,19 +18,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".showComments.ShowCommentsActivity"/>
-<!--        <activity-->
-<!--            android:name=".librarian.LibrarianActivity"-->
-<!--            android:windowSoftInputMode="adjustPan" />-->
-<!--        <activity android:name=".student.StudentActivity" />-->
-<!--        <activity android:name=".newAccount.NewAccountActivity" />-->
-<!--        <activity android:name=".logIn.LoginActivity">-->
-<!--            <intent-filter>-->
-<!--                <action android:name="android.intent.action.MAIN" />-->
-
-<!--                <category android:name="android.intent.category.LAUNCHER" />-->
-<!--            </intent-filter>-->
-<!--        </activity>-->
     </application>
 
 </manifest>

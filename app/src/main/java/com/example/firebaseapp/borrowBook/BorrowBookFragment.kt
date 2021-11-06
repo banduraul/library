@@ -1,11 +1,11 @@
 package com.example.firebaseapp.borrowBook
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.*
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -42,6 +42,16 @@ class BorrowBookFragment : Fragment(), BorrowBookAdapter.BooksListClickListener,
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         lifecycle.addObserver(this)
+    }
+
+    override fun onViewStateRestored(savedInstanceState: Bundle?) {
+        super.onViewStateRestored(savedInstanceState)
+        borrowBookRecyclerView = view?.findViewById(R.id.borrowBook_recyclerview)
+        borrowBookRecyclerView?.layoutManager = LinearLayoutManager(requireActivity())
+        adapter = BorrowBookAdapter(this)
+        borrowBookRecyclerView?.adapter = adapter!!
+
+        noBooksTextView = view?.findViewById(R.id.noBooksTextView)
     }
 
     override fun onDestroyView() {

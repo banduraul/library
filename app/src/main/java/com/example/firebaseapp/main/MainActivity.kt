@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import com.example.firebaseapp.R
 import com.google.firebase.auth.FirebaseAuth
+import kotlin.system.exitProcess
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,12 +17,28 @@ class MainActivity : AppCompatActivity() {
         val navController = findNavController(R.id.fragment3)
         when(navController.currentDestination?.id) {
             R.id.librarianFragment -> {
-                navController.navigate(R.id.action_librarianFragment_to_loginFragment)
-                FirebaseAuth.getInstance().signOut()
+                val navControllerLibrarian = findNavController(R.id.fragment)
+                when(navControllerLibrarian.currentDestination?.id) {
+                    R.id.addBookFragment -> {
+                        navController.navigate(R.id.action_librarianFragment_to_loginFragment)
+                        FirebaseAuth.getInstance().signOut()
+                    }
+                    else -> {
+                        navControllerLibrarian.navigate(R.id.addBookFragment)
+                    }
+                }
             }
             R.id.studentFragment -> {
-                navController.navigate(R.id.action_studentFragment_to_loginFragment)
-                FirebaseAuth.getInstance().signOut()
+                val navControllerStudent = findNavController(R.id.fragment2)
+                when(navControllerStudent.currentDestination?.id) {
+                    R.id.borrowBookFragment -> {
+                        navController.navigate(R.id.action_studentFragment_to_loginFragment)
+                        FirebaseAuth.getInstance().signOut()
+                    }
+                    else -> {
+                        navControllerStudent.navigate(R.id.borrowBookFragment)
+                    }
+                }
             }
             R.id.newAccountFragment -> {
                 navController.navigate(R.id.action_newAccountFragment_to_loginFragment)
@@ -29,7 +46,9 @@ class MainActivity : AppCompatActivity() {
             R.id.showCommentsFragment -> {
                 navController.navigate(R.id.action_showCommentsFragment_to_studentFragment)
             }
-            else -> { super.onBackPressed() }
+            else -> {
+                exitProcess(0)
+            }
         }
     }
 }
