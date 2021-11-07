@@ -44,16 +44,6 @@ class BorrowBookFragment : Fragment(), BorrowBookAdapter.BooksListClickListener,
         lifecycle.addObserver(this)
     }
 
-    override fun onViewStateRestored(savedInstanceState: Bundle?) {
-        super.onViewStateRestored(savedInstanceState)
-        borrowBookRecyclerView = view?.findViewById(R.id.borrowBook_recyclerview)
-        borrowBookRecyclerView?.layoutManager = LinearLayoutManager(requireActivity())
-        adapter = BorrowBookAdapter(this)
-        borrowBookRecyclerView?.adapter = adapter!!
-
-        noBooksTextView = view?.findViewById(R.id.noBooksTextView)
-    }
-
     override fun onDestroyView() {
         super.onDestroyView()
         noBooksTextView = null

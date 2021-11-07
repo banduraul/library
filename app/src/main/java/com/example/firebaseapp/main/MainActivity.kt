@@ -5,7 +5,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.findNavController
 import com.example.firebaseapp.R
 import com.google.firebase.auth.FirebaseAuth
-import kotlin.system.exitProcess
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,11 +19,11 @@ class MainActivity : AppCompatActivity() {
                 val navControllerLibrarian = findNavController(R.id.fragment)
                 when(navControllerLibrarian.currentDestination?.id) {
                     R.id.addBookFragment -> {
-                        navController.navigate(R.id.action_librarianFragment_to_loginFragment)
+                        navController.popBackStack(R.id.loginFragment, false)
                         FirebaseAuth.getInstance().signOut()
                     }
                     else -> {
-                        navControllerLibrarian.navigate(R.id.addBookFragment)
+                        navControllerLibrarian.popBackStack()
                     }
                 }
             }
@@ -32,7 +31,7 @@ class MainActivity : AppCompatActivity() {
                 val navControllerStudent = findNavController(R.id.fragment2)
                 when(navControllerStudent.currentDestination?.id) {
                     R.id.borrowBookFragment -> {
-                        navController.navigate(R.id.action_studentFragment_to_loginFragment)
+                        navController.popBackStack(R.id.loginFragment, false)
                         FirebaseAuth.getInstance().signOut()
                     }
                     else -> {
@@ -41,14 +40,12 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             R.id.newAccountFragment -> {
-                navController.navigate(R.id.action_newAccountFragment_to_loginFragment)
+                navController.popBackStack(R.id.loginFragment, false)
             }
             R.id.showCommentsFragment -> {
                 navController.navigate(R.id.action_showCommentsFragment_to_studentFragment)
             }
-            else -> {
-                exitProcess(0)
-            }
+            else -> { super.onBackPressed() }
         }
     }
 }

@@ -66,7 +66,7 @@ class NewAccountFragment : Fragment(), LifecycleObserver {
         statusObserver = Observer {
             if (it) {
                 Toast.makeText(requireActivity(), "Account successfully created!", Toast.LENGTH_SHORT).show()
-                findNavController().navigate(R.id.action_newAccountFragment_to_loginFragment)
+                findNavController().popBackStack(R.id.loginFragment, false)
             }
         }
         errorObserver = Observer { Toast.makeText(requireActivity(), viewModel.responseErrorMessageLiveData.value!!, Toast.LENGTH_SHORT).show() }

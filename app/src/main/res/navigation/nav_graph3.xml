@@ -24,9 +24,6 @@
         android:label="fragment_student"
         tools:layout="@layout/fragment_student" >
         <action
-            android:id="@+id/action_studentFragment_to_loginFragment"
-            app:destination="@id/loginFragment" />
-        <action
             android:id="@+id/action_studentFragment_to_showCommentsFragment"
             app:destination="@id/showCommentsFragment" />
     </fragment>
@@ -34,19 +31,11 @@
         android:id="@+id/librarianFragment"
         android:name="com.example.firebaseapp.librarian.LibrarianFragment"
         android:label="fragment_librarian"
-        tools:layout="@layout/fragment_librarian" >
-        <action
-            android:id="@+id/action_librarianFragment_to_loginFragment"
-            app:destination="@id/loginFragment" />
-    </fragment>
+        tools:layout="@layout/fragment_librarian" />
     <fragment
         android:id="@+id/newAccountFragment"
         android:name="com.example.firebaseapp.newAccount.NewAccountFragment"
-        android:label="NewAccountFragment" >
-        <action
-            android:id="@+id/action_newAccountFragment_to_loginFragment"
-            app:destination="@id/loginFragment" />
-    </fragment>
+        android:label="NewAccountFragment" />
     <fragment
         android:id="@+id/showCommentsFragment"
         android:name="com.example.firebaseapp.showComments.ShowCommentsFragment"
